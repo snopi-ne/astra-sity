@@ -1,1 +1,1 @@
-console.log("NovaWorld загружен!");
+console.log("NovaWorld запущен");
