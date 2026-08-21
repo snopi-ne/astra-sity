@@ -1,5 +1,5 @@
 /* =========================
-   ОСНОВНЫЕ НАСТРОЙКИ
+   ОСНОВА
 ========================= */
 
 * {
@@ -8,12 +8,14 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+html,
+body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
-    background: #09070d;
+    background: #0d0b10;
     color: #ffffff;
 
     font-family:
@@ -24,52 +26,35 @@ body {
 
 
 /* =========================
-   КОНТЕЙНЕР
-========================= */
-
-.container {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
-}
-
-
-/* =========================
-   HEADER
+   ШАПКА
 ========================= */
 
 .header {
-    position: sticky;
-    top: 0;
-
     width: 100%;
-    height: 76px;
+    height: 78px;
 
-    z-index: 1000;
+    background: #171518;
 
-    background: rgba(10, 8, 13, 0.92);
-
-    border-bottom: 1px solid #29232f;
-
-    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #28242a;
 }
 
 
-/* =========================
-   HEADER INNER
-========================= */
+.header-container {
+    width: 100%;
+    max-width: 1350px;
 
-.header-inner {
     height: 100%;
+
+    margin: 0 auto;
+    padding: 0 24px;
 
     display: flex;
     align-items: center;
-
-    gap: 35px;
 }
 
 
 /* =========================
-   LOGO
+   ЛОГО
 ========================= */
 
 .logo {
@@ -79,84 +64,78 @@ body {
     gap: 12px;
 
     color: white;
-
     text-decoration: none;
 
-    min-width: 250px;
+    width: 330px;
 }
 
 
-/* Фиолетовый квадрат */
+/* Фиолетовый квадрат N */
 
 .logo-icon {
     width: 48px;
     height: 48px;
 
+    flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 14px;
+    border-radius: 13px;
 
-    font-size: 24px;
+    background: linear-gradient(
+        145deg,
+        #a95cff,
+        #7024d6
+    );
+
+    color: white;
+
+    font-size: 27px;
     font-weight: 900;
 
-    background:
-        linear-gradient(
-            145deg,
-            #d19aff,
-            #7025df
-        );
-
     box-shadow:
-        0 0 25px rgba(148, 65, 255, 0.35);
-
-    transition: 0.3s;
+        0 5px 20px rgba(130, 45, 220, 0.25);
 }
 
 
-/* Анимация логотипа */
+.logo-info {
+    display: flex;
+    flex-direction: column;
 
-.logo:hover .logo-icon {
-    transform: rotate(-5deg) scale(1.08);
-
-    box-shadow:
-        0 0 40px rgba(148, 65, 255, 0.6);
+    gap: 4px;
 }
 
 
-.logo-text strong {
-    display: block;
+.logo-name {
+    font-size: 21px;
+    font-weight: 800;
 
-    font-size: 20px;
     line-height: 1;
-
-    letter-spacing: -0.5px;
 }
 
 
-.logo-text span {
-    display: block;
+.logo-subtitle {
+    color: #8d8791;
 
-    margin-top: 5px;
+    font-size: 10px;
 
-    color: #81798c;
-
-    font-size: 9px;
+    line-height: 1;
 }
 
 
 /* =========================
-   NAVIGATION
+   МЕНЮ
 ========================= */
 
-.navigation {
+.nav {
+    height: 100%;
+
     display: flex;
-
     align-items: center;
-    justify-content: center;
 
-    gap: 28px;
+    gap: 30px;
 
     flex: 1;
 }
@@ -165,36 +144,43 @@ body {
 .nav-link {
     position: relative;
 
+    height: 100%;
+
     display: flex;
     align-items: center;
 
-    gap: 7px;
+    gap: 8px;
 
-    color: #cfc8d8;
+    color: #d5d1d7;
 
     text-decoration: none;
 
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
 
-    transition: 0.25s;
+    transition:
+        color 0.2s ease;
+}
+
+
+.nav-link span {
+    font-size: 18px;
 }
 
 
 .nav-link:hover {
-    color: #b96cff;
+    color: #a95cff;
 }
 
 
 .nav-link.active {
-    color: #b96cff;
+    color: #a95cff;
 }
 
 
-/* Фиолетовая полоска под активным пунктом */
+/* Полоска под Главная */
 
 .nav-link.active::after {
-
     content: "";
 
     position: absolute;
@@ -202,97 +188,92 @@ body {
     left: 0;
     right: 0;
 
-    bottom: -10px;
+    bottom: 0;
 
     height: 2px;
 
-    border-radius: 10px;
-
-    background: #a956ff;
+    background: #a95cff;
 
     box-shadow:
-        0 0 10px #a956ff;
+        0 0 10px rgba(169, 92, 255, 0.7);
 }
 
 
 /* =========================
-   HEADER BUTTONS
+   ПРАВАЯ ЧАСТЬ
 ========================= */
 
 .header-actions {
     display: flex;
-
     align-items: center;
 
-    gap: 9px;
+    gap: 10px;
 }
 
 
-.play-button,
-.cart-button {
+/* Играть */
 
+.play-button {
     height: 44px;
 
-    padding: 0 17px;
-
-    border-radius: 11px;
+    padding: 0 18px;
 
     display: flex;
     align-items: center;
 
     gap: 8px;
 
-    font-size: 13px;
-    font-weight: 800;
+    border-radius: 11px;
 
+    color: white;
     text-decoration: none;
 
-    transition: 0.25s;
+    background: #7e31d9;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: 0.2s ease;
 }
 
 
-.play-button {
+.play-button:hover {
+    background: #9341ef;
 
-    color: white;
-
-    background:
-        #17131d;
-
-    border: 1px solid #3b3044;
+    transform: translateY(-1px);
 }
 
+
+/* Корзина */
 
 .cart-button {
+    height: 44px;
+
+    padding: 0 16px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    border: 0;
+    border-radius: 11px;
+
+    background: #211c25;
 
     color: white;
 
-    border: none;
+    font-size: 14px;
+    font-weight: 800;
 
     cursor: pointer;
 
-    background:
-        linear-gradient(
-            135deg,
-            #ad5aff,
-            #7022dc
-        );
-
-    box-shadow:
-        0 7px 25px rgba(125, 44, 230, 0.25);
-}
-
-
-.play-button:hover,
-.cart-button:hover {
-
-    transform: translateY(-2px);
+    transition: 0.2s ease;
 }
 
 
 .cart-button:hover {
-
-    box-shadow:
-        0 12px 35px rgba(145, 61, 255, 0.45);
+    background: #2c2531;
 }
 
 
@@ -302,37 +283,47 @@ body {
 
 @media (max-width: 900px) {
 
-    .navigation {
+    .logo {
+        width: auto;
+    }
+
+    .nav {
         display: none;
     }
 
-    .logo {
-        min-width: auto;
+    .header-container {
+        justify-content: space-between;
     }
 
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 550px) {
 
-    .container {
-        width: calc(100% - 24px);
+    .logo-subtitle {
+        display: none;
     }
 
-    .header {
-        height: 68px;
-    }
-
-    .logo-text strong {
-        font-size: 16px;
+    .logo-name {
+        font-size: 18px;
     }
 
     .logo-icon {
         width: 42px;
         height: 42px;
+
+        font-size: 23px;
     }
 
     .play-button {
+        padding: 0 12px;
+    }
+
+    .cart-button {
+        padding: 0 11px;
+    }
+
+    .cart-button span:nth-child(2) {
         display: none;
     }
 
